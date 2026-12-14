@@ -2,7 +2,12 @@
 # Cách chạy (PowerShell, trong thư mục dự án):  powershell -ExecutionPolicy Bypass -File .\deploy-infinityfree.ps1
 # Script hỏi thông tin FTP / MySQL; mật khẩu chỉ nằm trên máy bạn, không lưu vào mã nguồn.
 
-param([switch]$DryRun)  # -DryRun: chỉ kiểm tra danh sách file, không tải lên
+# Không tải được qua FTP?  Thêm -Zip: script chỉ đóng gói web thành 1 file ZIP để tải lên bằng
+# trình quản lý file (File Manager) trên trang web InfinityFree.
+param(
+    [switch]$DryRun,  # chỉ kiểm tra danh sách file, không tải lên
+    [switch]$Zip      # đóng gói thành file ZIP thay vì tải qua FTP
+)
 
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -17,11 +22,21 @@ if ($DryRun) {
     $ftpHost = 'ftpupload.net'; $ftpUser = 'if0_test'; $ftpPass = 'p"a\s''x'
     $dbHost = 'sql.test'; $dbName = 'if0_test_db'; $dbUser = 'if0_test'; $dbPass = $ftpPass
 } else {
-$ftpHost = Read-Host 'FTP Hostname (Enter = ftpupload.net)'
-if (-not $ftpHost) { $ftpHost = 'ftpupload.net' }
+if ($Zip) {
+    Write-Host 'Chế độ ZIP: chỉ đóng gói, không kết nối FTP.' -ForegroundColor Cyan
+    $ftpHost = ''
+} else {
+    $ftpHost = Read-Host 'FTP Hostname (Enter = ftpupload.net)'
+}
+$ftpHost = "$ftpHost".Trim()
+if ($ftpHost -notmatch '^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$') {
+    if ($ftpHost) { Write-Host "  '$ftpHost' không phải tên máy chủ hợp lệ -> dùng ftpupload.net" -ForegroundColor Yellow }
+    $ftpHost = 'ftpupload.net'
+}
 $ftpUser = (Read-Host 'FTP Username (dạng if0_12345678)').Trim()
 $secure  = Read-Host 'FTP Password (mật khẩu tài khoản hosting, gõ sẽ không hiện)' -AsSecureString
 $ftpPass = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+Write-Host ("  (đã nhập {0} ký tự)" -f $ftpPass.Length)
 
 $dbHost = (Read-Host 'MySQL Hostname (dạng sql123.infinityfree.com)').Trim()
 $dbName = (Read-Host 'MySQL Database Name (dạng if0_12345678_bookstore)').Trim()
@@ -65,6 +80,36 @@ if (-not (Test-Path (Join-Path $root 'app/config/mail.php'))) {
     Write-Host 'Lưu ý: chưa có app/config/mail.php nên web trên hosting sẽ không gửi email (vẫn chạy bình thường).' -ForegroundColor Yellow
 }
 
+# --- Chế độ -Zip: đóng gói thành 1 file ZIP (đường dẫn trong ZIP dùng dấu "/" để giải nén đúng trên Linux) ---
+if ($Zip) {
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    # InfinityFree giới hạn mỗi file tải lên 10 MB -> chia thành nhiều phần, mỗi phần tối đa ~9 MB
+    $outDir = Join-Path (Split-Path $root -Parent) 'nhasach-upload'
+    if (Test-Path -LiteralPath $outDir) { Remove-Item -LiteralPath $outDir -Recurse -Force }
+    New-Item -ItemType Directory -Path $outDir | Out-Null
+    $limit = 9MB; $part = 0; $used = [long]0; $archive = $null
+    try {
+        foreach ($f in $files) {
+            $size = (Get-Item -LiteralPath $f.Full).Length
+            if ($null -eq $archive -or ($used -gt 0 -and $used + $size -gt $limit)) {
+                if ($archive) { $archive.Dispose() }
+                $part++; $used = 0
+                $archive = [IO.Compression.ZipFile]::Open((Join-Path $outDir ("phan-$part.zip")), [IO.Compression.ZipArchiveMode]::Create)
+            }
+            [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $f.Full, $f.Rel, [IO.Compression.CompressionLevel]::Optimal)
+            $used += $size
+        }
+    } finally {
+        if ($archive) { $archive.Dispose() }
+        Remove-Item -Recurse -Force $tmpDir
+    }
+    Write-Host ''
+    Write-Host ("ĐÃ TẠO {0} file ZIP ({1} file web) trong thư mục: {2}" -f $part, $files.Count, $outDir) -ForegroundColor Green
+    Get-ChildItem -LiteralPath $outDir | ForEach-Object { Write-Host ("  {0}  {1} MB" -f $_.Name, [math]::Round($_.Length / 1MB, 1)) }
+    Write-Host 'Các file ZIP có chứa mật khẩu database -> xóa thư mục này sau khi đã tải lên hosting.' -ForegroundColor Yellow
+    return
+}
+
 # --- Tạo file cấu hình cho curl: một kết nối, tải lần lượt tất cả file vào htdocs ---
 function UrlPath($rel) { ($rel -split '/' | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/' }
 function CfgStr($v) { '"' + ($v -replace '\\', '\\' -replace '"', '\"') + '"' }
@@ -92,6 +137,30 @@ $cfgFile = Join-Path $tmpDir 'curl.cfg'
 Write-Host ''
 Write-Host ("Đang tải {0} file lên {1}/htdocs ... (có thể mất 5-15 phút)" -f $files.Count, $ftpHost) -ForegroundColor Cyan
 Push-Location -LiteralPath $root
+if (-not $DryRun) {
+    # Kiểm tra đăng nhập FTP MỘT lần trước (đăng nhập sai nhiều lần liên tục sẽ bị hosting tạm chặn IP)
+    Write-Host 'Đang kiểm tra đăng nhập FTP...'
+    $loginCfg = Join-Path $tmpDir 'login.cfg'
+    [IO.File]::WriteAllText($loginCfg, ('user = ' + (CfgStr ($ftpUser + ':' + $ftpPass)) + "`nurl = " + (CfgStr "ftp://$ftpHost/htdocs/") + "`nlist-only`nconnect-timeout = 20`n"), (New-Object System.Text.UTF8Encoding($false)))
+    # Windows PowerShell 5.1 coi chữ curl in ra stderr là lỗi -> tạm tắt chế độ dừng khi lỗi
+    $ErrorActionPreference = 'Continue'
+    & curl.exe --config $loginCfg --silent --output NUL
+    $loginCode = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    if ($loginCode -ne 0) {
+        Pop-Location; Remove-Item -Recurse -Force $tmpDir
+        if ($loginCode -eq 67) {
+            Write-Host 'SAI tên đăng nhập hoặc mật khẩu FTP. Chưa tải file nào.' -ForegroundColor Red
+            Write-Host 'Kiểm tra lại FTP Username / FTP Password ở trang account trên InfinityFree (mục FTP Details).'
+        } elseif ($loginCode -eq 28 -or $loginCode -eq 7) {
+            Write-Host 'Không kết nối được tới máy chủ FTP (có thể đang bị tạm chặn vì đăng nhập sai nhiều lần). Đợi 30-60 phút rồi thử lại.' -ForegroundColor Red
+        } else {
+            Write-Host "Lỗi kết nối FTP (mã $loginCode)." -ForegroundColor Red
+        }
+        exit 1
+    }
+    Write-Host 'Đăng nhập FTP thành công.' -ForegroundColor Green
+}
 if ($DryRun) {
     $lines = Get-Content -LiteralPath $cfgFile -Encoding UTF8
     $srcs = $lines | Where-Object { $_ -like 'upload-file = *' } | ForEach-Object { $_.Substring(14).Trim('"') -replace '\\\\', '\' }
@@ -104,8 +173,9 @@ if ($DryRun) {
     $bad | Select-Object -First 3 | ForEach-Object { Write-Host "BAD $_" }
     Pop-Location; Remove-Item -Recurse -Force $tmpDir; return
 }
+$ErrorActionPreference = 'Continue'
 try {
-    & curl.exe --config $cfgFile --silent --show-error --write-out '%{http_code} %{url_effective}\n' |
+    & curl.exe --config $cfgFile --fail-early --silent --show-error --write-out '%{http_code} %{url_effective}\n' |
         ForEach-Object -Begin { $i = 0 } -Process {
             $i++
             if ($_ -notmatch '^2\d\d ') { Write-Host "  LỖI: $_" -ForegroundColor Red }
