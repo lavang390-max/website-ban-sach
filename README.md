@@ -57,6 +57,22 @@ Website gửi email xác nhận đơn hàng và email cảm ơn khi đăng ký n
 
 Nếu không có file `mail.php`, website vẫn chạy bình thường, chỉ không gửi email.
 
+## Đưa lên hosting miễn phí (InfinityFree)
+
+1. Đăng ký tại [infinityfree.com](https://www.infinityfree.com/), tạo một hosting account với tên miền miễn phí (ví dụ `nhasach.free.nf`).
+2. Trong Control Panel của account, vào **MySQL Databases**, tạo database (ví dụ `bookstore`). Ghi lại **MySQL Hostname**, **Database Name**, **Username**. Mật khẩu là mật khẩu hosting account (xem ở trang Account, mục *Show password*).
+3. Bấm **phpMyAdmin** cạnh database vừa tạo, chọn **Import** và tải lên file `database/bookstore_db.sql`.
+4. Trên máy tính, mở PowerShell trong thư mục dự án và chạy:
+
+   ```
+   powershell -ExecutionPolicy Bypass -File .\deploy-infinityfree.ps1
+   ```
+
+   Script hỏi thông tin FTP (trang Account, mục *FTP Details*) và MySQL, tự tạo `app/config/database.local.php` trên hosting rồi tải toàn bộ website vào `htdocs`. Mật khẩu không được lưu vào mã nguồn.
+5. Mở tên miền của bạn để dùng thử. Tên miền mới có thể mất vài phút đến vài giờ mới truy cập được.
+
+Muốn cập nhật web sau khi sửa code, chỉ cần chạy lại bước 4.
+
 ## Cấu trúc thư mục
 
 ```

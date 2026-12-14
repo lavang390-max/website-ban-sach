@@ -2,15 +2,28 @@
 class Database
 {
     // CẤU HÌNH KẾT NỐI DATABASE
-    // Khi chạy trên localhost (máy cá nhân):
+    // Mặc định: chạy trên máy cá nhân (XAMPP).
     private $host = "localhost";
     private $db_name = "bookstore_db";
     private $username = "root";
     private $password = "";
 
     // KHI ĐƯA LÊN HOSTING (InfinityFree / cPanel):
-    // Thay 4 dòng trên bằng thông số do Hosting cấp (ví dụ sql123.infinityfree.com, if0_38xxxxxx_...)
+    // Sao chép app/config/database.local.example.php thành app/config/database.local.php
+    // rồi điền thông số do hosting cấp. File database.local.php không được đưa lên GitHub.
     public $conn;
+
+    public function __construct()
+    {
+        $local = __DIR__ . '/database.local.php';
+        if (is_file($local)) {
+            $cfg = require $local;
+            $this->host     = $cfg['host']     ?? $this->host;
+            $this->db_name  = $cfg['db_name']  ?? $this->db_name;
+            $this->username = $cfg['username'] ?? $this->username;
+            $this->password = $cfg['password'] ?? $this->password;
+        }
+    }
 
     public function getConnection()
     {

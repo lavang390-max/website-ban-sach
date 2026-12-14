@@ -17,3 +17,4 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/
+app/config/database.local.php

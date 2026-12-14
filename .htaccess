@@ -2,7 +2,7 @@
     RewriteEngine On
 
     # Chặn truy cập trái phép vào các thư mục và file nhạy cảm
-    RewriteRule ^(\.git|\.gitignore|app|database|vendor|README\.md|composer\.(json|lock)|run\.run) - [F,L]
+    RewriteRule ^(\.git|\.gitignore|app|database|vendor|README\.md|deploy-infinityfree\.ps1|composer\.(json|lock)|run\.run) - [F,L]
 
     # Nếu request đã trỏ tới /public/ thì không rewrite lặp
     RewriteCond %{REQUEST_URI} ^/public/ [NC]
