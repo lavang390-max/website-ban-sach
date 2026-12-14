@@ -1,4 +1,5 @@
 # BẢO MẬT: Không cho chạy bất kỳ script nào trong thư mục uploads (Apache / cPanel / InfinityFree)
+# Lưu ý: không dùng "Options" hay "php_flag" ở đây - hosting chia sẻ (InfinityFree) không cho phép và sẽ báo lỗi 500.
 <FilesMatch "\.(php|php[0-9]?|phtml|phar|pht|phps|cgi|pl|py|sh|asp|aspx|jsp)$">
     <IfModule mod_authz_core.c>
         Require all denied
@@ -8,15 +9,3 @@
         Deny from all
     </IfModule>
 </FilesMatch>
-
-<IfModule mod_php.c>
-    php_flag engine off
-</IfModule>
-<IfModule mod_php7.c>
-    php_flag engine off
-</IfModule>
-<IfModule mod_php8.c>
-    php_flag engine off
-</IfModule>
-
-Options -ExecCGI -Indexes
