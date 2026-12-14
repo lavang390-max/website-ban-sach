@@ -1,6 +1,12 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Luôn dùng HTTPS trên hosting (bỏ qua khi chạy trên máy cá nhân localhost / XAMPP)
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
     # Chặn truy cập trái phép vào các thư mục và file nhạy cảm
     RewriteRule ^(\.git|\.gitignore|app|database|vendor|README\.md|deploy-infinityfree\.ps1|composer\.(json|lock)|run\.run) - [F,L]
 
