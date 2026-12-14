@@ -1,0 +1,19 @@
+# Cấu hình chứa mật khẩu - KHÔNG đưa lên GitHub (dùng app/config/mail.example.php làm mẫu)
+app/config/mail.php
+
+# Dữ liệu do người dùng tải lên (ảnh đại diện, biên lai chuyển khoản)
+public/uploads/users/*
+public/uploads/avatars/*
+public/uploads/payments/*
+!public/uploads/*/.gitkeep
+
+# File database rỗng cũ (bản dùng được nằm trong database/bookstore_db.sql)
+/bookstore_db.sql
+
+# Log, file tạm, IDE
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/

@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Chặn truy cập trái phép vào các thư mục và file nhạy cảm
+    RewriteRule ^(\.git|\.gitignore|app|database|vendor|README\.md|composer\.(json|lock)|run\.run) - [F,L]
+
+    # Nếu request đã trỏ tới /public/ thì không rewrite lặp
+    RewriteCond %{REQUEST_URI} ^/public/ [NC]
+    RewriteRule ^ - [L]
+
+    # Tự động trỏ mọi truy cập vào thư mục public
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^((?!public/).*)$ public/$1 [L]
+</IfModule>

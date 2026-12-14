@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Nếu file hoặc thư mục vật lý tồn tại (ảnh, css, js) thì mở trực tiếp
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Nếu không tồn tại thì chuyển tiếp vào index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
