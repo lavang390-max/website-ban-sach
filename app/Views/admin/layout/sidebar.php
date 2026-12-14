@@ -10,13 +10,18 @@ $active_class = "bg-primary text-[#051a12] font-bold shadow-[0_0_15px_rgba(19,23
 $inactive_class = "text-gray-400 hover:bg-hover-dark hover:text-white";
 ?>
 
-<aside class="w-64 bg-card-dark border-r border-[#1f4234] flex flex-col justify-between shrink-0 transition-all duration-300">
+<!-- Dưới 1024px: menu trượt ra từ bên trái (bấm nút ☰ trên thanh đầu trang); từ 1024px trở lên: cố định như cũ -->
+<div id="admin-sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden" onclick="toggleAdminSidebar(false)"></div>
+<aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 -translate-x-full lg:static lg:translate-x-0 lg:z-auto w-64 max-w-[85vw] bg-card-dark border-r border-[#1f4234] flex flex-col justify-between shrink-0 transition-transform duration-300 overflow-y-auto">
     <div>
-        <div class="h-16 flex items-center px-8 border-b border-[#1f4234]">
+        <div class="h-16 flex items-center justify-between px-6 lg:px-8 border-b border-[#1f4234]">
             <a href="index.php?page=admin-dashboard" class="flex items-center gap-2 text-primary hover:opacity-80">
                 <i class="fa-solid fa-book-open text-2xl"></i>
                 <span class="font-bold text-lg text-white">Nhà Sách Online</span>
             </a>
+            <button type="button" class="lg:hidden size-9 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/5" onclick="toggleAdminSidebar(false)" aria-label="Đóng menu">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
         </div>
 
         <nav class="p-4 space-y-2">
@@ -74,3 +79,14 @@ $inactive_class = "text-gray-400 hover:bg-hover-dark hover:text-white";
         </a>
     </div>
 </aside>
+<script>
+    function toggleAdminSidebar(open) {
+        const sb = document.getElementById('admin-sidebar');
+        const ov = document.getElementById('admin-sidebar-overlay');
+        if (!sb) return;
+        if (typeof open !== 'boolean') open = sb.classList.contains('-translate-x-full');
+        sb.classList.toggle('-translate-x-full', !open);
+        if (ov) ov.classList.toggle('hidden', !open);
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleAdminSidebar(false); });
+</script>

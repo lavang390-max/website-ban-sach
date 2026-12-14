@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chat Support - Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -67,7 +68,7 @@
             </div>
         </div>
 
-        <div class="flex-1 flex flex-col bg-[#051a12] relative">
+        <div class="flex-1 min-w-0 flex flex-col bg-[#051a12] relative">
 
             <div id="welcome-screen" class="absolute inset-0 flex flex-col items-center justify-center z-10 bg-[#051a12]">
                 <div class="w-20 h-20 rounded-full bg-input-dark flex items-center justify-center text-primary text-4xl mb-4 animate-bounce">

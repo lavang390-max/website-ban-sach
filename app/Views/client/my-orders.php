@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lịch sử đơn hàng - BookStore</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -32,12 +33,12 @@
     <?php require_once ROOT_PATH . '/app/Views/layout/header.php'; ?>
 
     <div class="container mx-auto px-4 py-8">
-        <div class="flex justify-between items-end mb-8">
+        <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-6 md:mb-8">
             <div>
-                <h1 class="text-3xl font-bold mb-1">Lịch sử đơn hàng</h1>
+                <h1 class="text-2xl md:text-3xl font-bold mb-1">Lịch sử đơn hàng</h1>
                 <p class="text-gray-400 text-sm">Xem và quản lý các đơn hàng bạn đã mua tại BookStore VN.</p>
             </div>
-            <div class="flex gap-8 text-right">
+            <div class="flex gap-6 sm:gap-8 sm:text-right">
                 <div>
                     <p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mb-1">TỔNG CHI TIÊU</p>
                     <div class="text-primary font-bold text-xl"><i class="fa-solid fa-wallet mr-1"></i> <?= number_format($stats['total_spent'], 0, ',', '.') ?> đ</div>
@@ -53,7 +54,7 @@
 
             <div class="lg:col-span-1 space-y-6">
 
-                <div class="bg-card-dark border border-border-dark rounded-2xl p-6 text-center">
+                <div class="bg-card-dark border border-border-dark rounded-2xl p-6 text-center hidden lg:block">
                     <div class="relative w-24 h-24 mx-auto mb-4 group">
                         <?php
                         $avatarSrc = !empty($user['avatar']) ? $user['avatar'] : "https://ui-avatars.com/api/?name=" . urlencode($user['name']) . "&background=13ec6d&color=051a12";
@@ -116,7 +117,7 @@
 
                 <div class="bg-card-dark border border-border-dark rounded-2xl overflow-hidden min-h-[400px]">
                     <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-left">
+                        <table class="w-full min-w-[600px] text-sm text-left">
                             <thead class="text-xs text-gray-500 uppercase bg-[#0e2e22] border-b border-border-dark">
                                 <tr>
                                     <th class="px-6 py-4">Mã đơn hàng</th>

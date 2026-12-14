@@ -55,11 +55,11 @@
 <body class="bg-bg-dark text-white font-display flex h-screen overflow-hidden">
 
     <?php require_once ROOT_PATH . '/app/Views/admin/layout/sidebar.php'; ?>
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
 
         <?php require_once ROOT_PATH . '/app/Views/admin/layout/header.php'; ?>
 
-        <main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
 
             <div class="mb-8">
                 <div class="flex items-center gap-2 text-xs text-gray-400 mb-2">
@@ -94,7 +94,7 @@
                         class="w-full bg-[#143326] border border-[#1f4234] rounded-lg pl-9 pr-3 py-2.5 text-sm text-white focus:ring-1 focus:ring-primary focus:border-primary placeholder-gray-500 transition-all">
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <button type="submit" class="bg-[#1f4234] hover:bg-primary hover:text-[#051a12] text-white px-4 py-2.5 rounded-lg text-sm font-bold transition-colors">
                         Tìm kiếm
                     </button>
@@ -124,7 +124,7 @@
 
             <div class="bg-[#0b2419] rounded-2xl border border-[#1f4234] overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left">
+                    <table class="w-full min-w-[760px] text-sm text-left">
                         <thead class="text-xs text-gray-500 uppercase font-bold border-b border-[#1f4234] bg-[#102a20]">
                             <tr>
                                 <th class="px-6 py-4">Mã đơn</th>

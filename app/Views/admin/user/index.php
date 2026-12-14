@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quản lý Người dùng - Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -32,11 +33,11 @@
 
     <?php require_once ROOT_PATH . '/app/Views/admin/layout/sidebar.php'; ?>
 
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
 
         <?php require_once ROOT_PATH . '/app/Views/admin/layout/header.php'; ?>
 
-        <main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
 
             <div class="mb-8">
                 <div class="flex justify-between items-end">
@@ -122,7 +123,7 @@
 
             <div class="bg-card-dark rounded-b-2xl border border-border-dark overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left">
+                    <table class="w-full min-w-[680px] text-sm text-left">
                         <thead class="text-xs text-gray-500 uppercase font-bold border-b border-border-dark bg-[#102a20]">
                             <tr>
                                 <th class="px-6 py-4 w-10"><input type="checkbox" class="rounded bg-input-dark border-border-dark text-primary focus:ring-0 cursor-pointer"></th>

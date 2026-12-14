@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Thêm bài viết mới - Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -31,12 +32,12 @@
 
     <?php require_once __DIR__ . '/../layout/sidebar.php'; ?>
 
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
         <?php require_once __DIR__ . '/../layout/header.php'; ?>
 
-        <main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
 
-            <div class="flex justify-between items-center mb-8">
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6 md:mb-8">
                 <h1 class="text-2xl font-bold">Thêm bài viết mới</h1>
                 <a href="index.php?page=admin-blog-manage" class="text-gray-400 hover:text-white text-sm flex items-center gap-2">
                     <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách

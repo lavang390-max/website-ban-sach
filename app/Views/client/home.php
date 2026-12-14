@@ -25,12 +25,12 @@
                 <?php endif; ?>
             </div>
 
-            <div class="flex flex-col gap-6 h-[300px] md:h-[400px]">
+            <div class="flex flex-col gap-4 md:gap-6 lg:h-[400px]">
 
-                <div class="flex-1 relative rounded-2xl overflow-hidden bg-[#143326] group">
+                <div class="flex-1 min-h-[170px] relative rounded-2xl overflow-hidden bg-[#143326] group">
                     <?php if ($subBannerTop): ?>
                         <div class="absolute inset-0 p-6 z-10 flex flex-col justify-center">
-                            <h3 class="text-xl font-bold text-white mb-2 drop-shadow-md"><?= e($subBannerTop['title']) ?></h3>
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-2 drop-shadow-md leading-snug"><?= e($subBannerTop['title']) ?></h3>
                             <p class="text-gray-200 text-xs mb-3 drop-shadow-sm">Áp dụng cho mọi đơn hàng toàn quốc.</p>
                             <a href="<?= e($subBannerTop['link']) ?>" class="text-primary text-sm font-bold hover:underline">Chi tiết <i class="fa-solid fa-arrow-right ml-1"></i></a>
                         </div>
@@ -40,10 +40,10 @@
                     <?php endif; ?>
                 </div>
 
-                <div class="flex-1 relative rounded-2xl overflow-hidden bg-[#143326] group">
+                <div class="flex-1 min-h-[170px] relative rounded-2xl overflow-hidden bg-[#143326] group">
                     <?php if ($subBannerBottom): ?>
                         <div class="absolute inset-0 p-6 z-10 flex flex-col justify-center">
-                            <h3 class="text-xl font-bold text-white mb-2 drop-shadow-md"><?= e($subBannerBottom['title']) ?></h3>
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-2 drop-shadow-md leading-snug"><?= e($subBannerBottom['title']) ?></h3>
                             <p class="text-gray-200 text-xs mb-3 drop-shadow-sm">Mua 3 tặng 1 sách thiếu nhi.</p>
                             <a href="<?= e($subBannerBottom['link']) ?>" class="text-primary text-sm font-bold hover:underline">Xem ngay <i class="fa-solid fa-arrow-right ml-1"></i></a>
                         </div>

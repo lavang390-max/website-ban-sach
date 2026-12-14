@@ -55,6 +55,7 @@
         }
     </style>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chi tiết đơn hàng #<?= e($order['id']) ?></title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -83,7 +84,7 @@
 
     <?php require_once ROOT_PATH . '/app/Views/admin/layout/sidebar.php'; ?>
 
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
         <?php require_once ROOT_PATH . '/app/Views/admin/layout/header.php'; ?>
 
         <main class="flex-1 overflow-y-auto p-6 md:p-8 custom-scrollbar">
@@ -167,7 +168,7 @@
                         </div>
 
                         <div class="overflow-x-auto">
-                            <table class="w-full text-sm text-left">
+                            <table class="w-full min-w-[480px] text-sm text-left">
                                 <thead class="text-xs text-gray-500 uppercase bg-[#0b2419] border-b border-border-dark">
                                     <tr>
                                         <th class="px-6 py-4">Sản phẩm</th>

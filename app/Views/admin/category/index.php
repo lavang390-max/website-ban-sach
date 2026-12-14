@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quản lý Danh mục - Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -32,12 +33,12 @@
 
     <?php require_once ROOT_PATH . '/app/Views/admin/layout/sidebar.php'; ?>
 
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
 
         <?php require_once ROOT_PATH . '/app/Views/admin/layout/header.php'; ?>
-        <main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
 
-            <div class="flex justify-between items-start mb-8">
+            <div class="flex flex-wrap justify-between items-start gap-4 mb-6 md:mb-8">
                 <div>
                     <h1 class="text-2xl font-bold mb-1">Quản lý Danh mục</h1>
                     <p class="text-sm text-gray-400">Quản lý các thể loại sách trong cửa hàng.</p>
@@ -57,8 +58,8 @@
                 </div>
             </form>
 
-            <div class="bg-card-dark border border-border-dark rounded-xl overflow-hidden">
-                <table class="w-full text-left border-collapse">
+            <div class="bg-card-dark border border-border-dark rounded-xl overflow-x-auto">
+                <table class="w-full min-w-[640px] text-left border-collapse">
                     <thead>
                         <tr class="bg-[#143326] text-gray-400 text-xs uppercase border-b border-border-dark">
                             <th class="px-6 py-4 font-bold">Icon / Tên danh mục</th>

@@ -57,22 +57,28 @@ if (isset($_GET['login'])) {
             },
         }
     </script>
+    <style>
+        /* Chống tràn ngang trên điện thoại (các khối trang trí, hiệu ứng trượt...). "clip" không làm hỏng thanh đầu trang dính (sticky). */
+        html, body { max-width: 100%; overflow-x: clip; }
+        img, video, iframe { max-width: 100%; }
+    </style>
 </head>
 
 <body class="bg-background-light dark:bg-background-dark text-[#111814] dark:text-white font-display overflow-x-hidden flex flex-col min-h-screen">
     <header class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-[#e6e8e7] dark:border-[#28392f]">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div class="flex items-center justify-between gap-6">
-                <a class="flex items-center gap-3 group" href="index.php">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4">
+            <!-- Điện thoại: hàng 1 = logo + nút, hàng 2 = ô tìm kiếm rộng hết màn hình. Từ md trở lên: 1 hàng. -->
+            <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-3 md:gap-6">
+                <a class="flex items-center gap-3 group shrink-0" href="index.php">
                     <div class="size-10 flex items-center justify-center bg-primary rounded-full text-background-dark transition-transform group-hover:rotate-12">
                         <i class="fa-solid fa-book-open text-xl"></i>
                     </div>
                     <span class="hidden sm:block text-xl font-bold tracking-tight">Nhà Sách Online</span>
                 </a>
 
-                <div class="flex-1 max-w-2xl mx-auto relative group z-50">
+                <div class="order-last md:order-none basis-full md:basis-auto flex-1 max-w-2xl mx-auto relative group z-50 min-w-0">
                     <div class="flex">
-                        <div class="flex-1 flex items-center bg-white/5 border border-white/10 rounded-l-full px-4 ml-8 backdrop-blur-md transition-all duration-300 focus-within:bg-black/40 focus-within:border-primary focus-within:ml-0 focus-within:shadow-[0_0_15px_rgba(19,236,109,0.3)]">
+                        <div class="flex-1 min-w-0 flex items-center bg-white/5 border border-white/10 rounded-l-full px-4 md:ml-8 backdrop-blur-md transition-all duration-300 focus-within:bg-black/40 focus-within:border-primary focus-within:ml-0 focus-within:shadow-[0_0_15px_rgba(19,236,109,0.3)]">
 
                             <div class="hidden group-focus-within:block mr-3 text-primary animate-fadeIn">
                                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -85,7 +91,7 @@ if (isset($_GET['login'])) {
                                 autocomplete="off">
                         </div>
 
-                        <button class="bg-white/10 border border-l-0 border-white/10 rounded-r-full px-6 text-gray-300 hover:bg-primary hover:text-[#051a12] hover:border-primary transition-all duration-300 backdrop-blur-md">
+                        <button type="button" aria-label="Tìm kiếm" class="bg-white/10 border border-l-0 border-white/10 rounded-r-full px-4 md:px-6 text-gray-300 hover:bg-primary hover:text-[#051a12] hover:border-primary transition-all duration-300 backdrop-blur-md">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
                     </div>
@@ -229,7 +235,7 @@ if (isset($_GET['login'])) {
                         });
                     });
                 </script>
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 sm:gap-4 shrink-0">
                     <nav class="hidden lg:flex items-center gap-6 text-sm font-bold mr-2">
                         <a class="hover:text-primary transition-colors" href="index.php?page=category">Danh mục</a>
                         <a class="hover:text-primary transition-colors" href="index.php?page=new-arrivals">Sách</a>
@@ -255,10 +261,11 @@ if (isset($_GET['login'])) {
                         </span>
                     </a>
 
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2 sm:gap-4">
 
                         <?php if (isset($_SESSION['user'])): ?>
-                            <div class="flex items-center gap-3 group relative cursor-pointer">
+                            <!-- tabindex: bấm (chạm) vào avatar trên điện thoại cũng mở được menu -->
+                            <div class="flex items-center gap-3 group relative cursor-pointer" tabindex="0">
 
                                 <?php
                                 $avatarSrc = '';
@@ -283,7 +290,7 @@ if (isset($_GET['login'])) {
                                     <img src="<?= e($avatarSrc) ?>" alt="User Avatar" class="w-full h-full rounded-full object-cover">
                                 </div>
 
-                                <div class="absolute right-0 top-full mt-2 w-48 bg-[#0b2419] border border-[#1f4234] rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 overflow-hidden">
+                                <div class="absolute right-0 top-full mt-2 w-48 bg-[#0b2419] border border-[#1f4234] rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50 overflow-hidden">
                                     <?php if ($_SESSION['user']['role'] == 'admin'): ?>
                                         <a href="index.php?page=admin-dashboard" class="block px-4 py-3 text-sm text-gray-300 hover:bg-[#143326] hover:text-primary transition-colors">
                                             <i class="fa-solid fa-gauge-high mr-2"></i> Trang quản trị
@@ -306,15 +313,52 @@ if (isset($_GET['login'])) {
 
                             </div>
                         <?php else: ?>
-                            <a href="index.php?page=login" class="text-sm text-gray-300 hover:text-[#13ec6d] font-bold">Đăng nhập</a>
-                            <a href="index.php?page=register" class="px-5 py-2.5 bg-[#13ec6d] text-[#051a12] text-sm font-bold rounded-full hover:bg-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(19,236,109,0.4)]">
+                            <a href="index.php?page=login" class="text-sm text-gray-300 hover:text-[#13ec6d] font-bold whitespace-nowrap">Đăng nhập</a>
+                            <a href="index.php?page=register" class="hidden sm:inline-block whitespace-nowrap px-5 py-2.5 bg-[#13ec6d] text-[#051a12] text-sm font-bold rounded-full hover:bg-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(19,236,109,0.4)]">
                                 Đăng ký
                             </a>
                         <?php endif; ?>
 
                     </div>
-                    <button class="md:hidden p-2.5 rounded-full bg-white dark:bg-[#28392f]"><i class="fa-solid fa-bars"></i></button>
+                    <button type="button" id="mobile-menu-btn" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu"
+                        class="lg:hidden size-10 flex items-center justify-center rounded-full bg-white dark:bg-[#28392f] hover:text-primary transition-colors">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
                 </div>
             </div>
         </div>
+
+        <!-- MENU ĐIỆN THOẠI / MÁY TÍNH BẢNG (dưới 1024px) -->
+        <nav id="mobile-menu" class="hidden lg:hidden border-t border-[#e6e8e7] dark:border-[#28392f] bg-background-light dark:bg-background-dark max-h-[calc(100vh-8rem)] overflow-y-auto">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 grid grid-cols-2 gap-2 text-sm font-bold">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-primary" href="index.php?page=category"><i class="fa-solid fa-layer-group w-4 text-primary"></i> Danh mục</a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-primary" href="index.php?page=new-arrivals"><i class="fa-solid fa-book w-4 text-primary"></i> Sách</a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-primary" href="index.php?page=author"><i class="fa-solid fa-feather w-4 text-primary"></i> Tác giả</a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-primary" href="index.php?page=blog"><i class="fa-solid fa-newspaper w-4 text-primary"></i> Blog</a>
+                <div class="col-span-2 border-t border-[#28392f] my-1"></div>
+                <?php if (isset($_SESSION['user'])): ?>
+                    <?php if (($_SESSION['user']['role'] ?? '') == 'admin'): ?>
+                        <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-primary" href="index.php?page=admin-dashboard"><i class="fa-solid fa-gauge-high w-4 text-primary"></i> Trang quản trị</a>
+                    <?php endif; ?>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-primary" href="index.php?page=profile"><i class="fa-solid fa-user w-4 text-primary"></i> Hồ sơ cá nhân</a>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-primary" href="index.php?page=my-orders"><i class="fa-solid fa-receipt w-4 text-primary"></i> Đơn mua</a>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-500/10" href="index.php?page=logout"><i class="fa-solid fa-right-from-bracket w-4"></i> Đăng xuất</a>
+                <?php else: ?>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 hover:text-primary" href="index.php?page=login"><i class="fa-solid fa-right-to-bracket w-4 text-primary"></i> Đăng nhập</a>
+                    <a class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-primary text-[#051a12]" href="index.php?page=register"><i class="fa-solid fa-user-plus"></i> Đăng ký</a>
+                <?php endif; ?>
+            </div>
+        </nav>
+        <script>
+            (function () {
+                const btn = document.getElementById('mobile-menu-btn');
+                const menu = document.getElementById('mobile-menu');
+                if (!btn || !menu) return;
+                btn.addEventListener('click', function () {
+                    const open = menu.classList.toggle('hidden') === false;
+                    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    btn.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+                });
+            })();
+        </script>
     </header>

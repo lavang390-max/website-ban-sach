@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hỗ trợ khách hàng - Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -30,16 +31,16 @@
 <body class="bg-bg-dark text-white font-display flex h-screen overflow-hidden">
     <?php require_once ROOT_PATH . '/app/Views/admin/layout/sidebar.php'; ?>
 
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
         <?php require_once ROOT_PATH . '/app/Views/admin/layout/header.php'; ?>
 
-        <main class="flex-1 overflow-y-auto p-8">
+        <main class="flex-1 overflow-y-auto p-4 md:p-8">
             <h1 class="text-3xl font-bold mb-6 text-white flex items-center gap-2">
                 <i class="fa-solid fa-headset text-primary"></i> Hỗ Trợ Khách Hàng
             </h1>
 
-            <div class="bg-card-dark rounded-xl border border-border-dark overflow-hidden shadow-lg">
-                <table class="w-full text-sm text-left">
+            <div class="bg-card-dark rounded-xl border border-border-dark overflow-x-auto shadow-lg">
+                <table class="w-full min-w-[640px] text-sm text-left">
                     <thead class="text-xs text-gray-400 uppercase bg-[#0f281e] border-b border-border-dark">
                         <tr>
                             <th class="px-6 py-4">Khách hàng</th>

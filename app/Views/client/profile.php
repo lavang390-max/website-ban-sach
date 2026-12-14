@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tài khoản của tôi - BookStore</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -34,9 +35,9 @@
 
     <div class="container mx-auto px-4 py-8">
 
-        <div class="flex justify-between items-end mb-8">
+        <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-6 md:mb-8">
             <div>
-                <h1 class="text-3xl font-bold mb-1">Tài khoản của tôi</h1>
+                <h1 class="text-2xl md:text-3xl font-bold mb-1">Tài khoản của tôi</h1>
                 <p class="text-gray-400 text-sm">Quản lý thông tin cá nhân và theo dõi đơn hàng của bạn.</p>
             </div>
             <div class="text-right hidden md:block">
@@ -173,7 +174,7 @@
                     </div>
 
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
+                        <table class="w-full min-w-[560px] text-left border-collapse">
                             <thead>
                                 <tr class="text-xs text-gray-500 uppercase border-b border-border-dark">
                                     <th class="py-3">Mã đơn</th>

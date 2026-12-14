@@ -37,11 +37,11 @@
 
     <?php require_once __DIR__ . '/layout/sidebar.php'; ?>
 
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
 
         <?php require_once __DIR__ . '/layout/header.php'; ?>
 
-        <main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
 
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
                 <div>
@@ -122,7 +122,7 @@
                         <a href="#" class="text-xs font-bold text-primary hover:underline">XEM TẤT CẢ</a>
                     </div>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-left">
+                        <table class="w-full min-w-[600px] text-sm text-left">
                             <thead class="text-xs text-gray-500 uppercase font-bold border-b border-[#1f4234]">
                                 <tr>
                                     <th class="pb-3 pl-2">Mã ĐH</th>

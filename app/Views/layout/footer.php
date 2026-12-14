@@ -127,7 +127,7 @@
         </div>
     </div>
 </footer>
-<div id="toast" class="fixed top-5 right-5 bg-[#1c2720] border border-primary text-white px-6 py-4 rounded-xl shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex items-center gap-3">
+<div id="toast" class="fixed top-5 right-5 left-5 sm:left-auto sm:max-w-sm bg-[#1c2720] border border-primary text-white px-6 py-4 rounded-xl shadow-2xl opacity-0 invisible -translate-y-3 transition-all duration-300 z-50 flex items-center gap-3">
     <i class="fa-solid fa-circle-check text-primary text-xl"></i>
     <div>
         <h4 class="font-bold text-sm">Thành công!</h4>
@@ -162,9 +162,9 @@
 
                     // 2. Hiện thông báo Toast
                     const toast = document.getElementById('toast');
-                    toast.classList.remove('translate-x-full');
+                    toast.classList.remove('opacity-0', 'invisible', '-translate-y-3');
                     setTimeout(() => {
-                        toast.classList.add('translate-x-full');
+                        toast.classList.add('opacity-0', 'invisible', '-translate-y-3');
                     }, 3000);
                 } else {
                     alert(data.message);

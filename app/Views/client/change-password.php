@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Đổi mật khẩu - BookStore</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -32,16 +33,16 @@
     <?php require_once ROOT_PATH . '/app/Views/layout/header.php'; ?>
 
     <div class="container mx-auto px-4 py-8">
-        <div class="flex justify-between items-end mb-8">
+        <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-6 md:mb-8">
             <div>
-                <h1 class="text-3xl font-bold mb-1">Tài khoản của tôi</h1>
+                <h1 class="text-2xl md:text-3xl font-bold mb-1">Tài khoản của tôi</h1>
                 <p class="text-gray-400 text-sm">Quản lý thông tin cá nhân và bảo mật tài khoản.</p>
             </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
             <div class="lg:col-span-1 space-y-6">
-                <div class="bg-card-dark border border-border-dark rounded-2xl p-6 text-center">
+                <div class="bg-card-dark border border-border-dark rounded-2xl p-6 text-center hidden lg:block">
                     <div class="w-24 h-24 mx-auto mb-4 rounded-full border-2 border-primary p-1 overflow-hidden">
                         <img src="<?= !empty($user['avatar']) ? $user['avatar'] : "https://ui-avatars.com/api/?name=" . urlencode($user['name']) . "&background=13ec6d&color=051a12" ?>" class="w-full h-full rounded-full object-cover">
                     </div>

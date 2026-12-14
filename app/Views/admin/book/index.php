@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quản lý Sách - Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -31,13 +32,13 @@
 
     <?php require_once ROOT_PATH . '/app/Views/admin/layout/sidebar.php'; ?>
 
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
 
         <?php require_once ROOT_PATH . '/app/Views/admin/layout/header.php'; ?>
 
-        <main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
 
-            <div class="flex justify-between items-start mb-8">
+            <div class="flex flex-wrap justify-between items-start gap-4 mb-6 md:mb-8">
                 <div>
                     <h1 class="text-2xl font-bold mb-1">Quản lý Sách</h1>
                     <p class="text-gray-400 text-sm">Quản lý kho sách, thông tin xuất bản và giá bán.</p>
@@ -48,15 +49,15 @@
             </div>
 
             <div class="bg-card-dark rounded-t-2xl p-4 border border-[#1f4234] border-b-0 flex flex-wrap gap-4 items-center justify-between">
-                <div class="flex gap-4 flex-1">
+                <div class="flex flex-wrap gap-3 md:gap-4 flex-1 min-w-0">
                     <form action="index.php" method="GET" class="bg-dark-800 p-4 rounded-xl border border-dark-700 mb-6">
 
                         <input type="hidden" name="page" value="admin-book">
 
                         <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
-                            <div class="flex flex-1 gap-4 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
+                            <div class="flex flex-wrap flex-1 gap-3 md:gap-4 w-full md:w-auto">
 
-                                <div class="relative w-64 min-w-[200px]">
+                                <div class="relative w-full sm:w-64">
                                     <input type="text"
                                         name="keyword"
                                         value="<?= isset($keyword) ? htmlspecialchars($keyword) : '' ?>"
@@ -68,7 +69,7 @@
                                 </div>
 
                                 <select name="category_id" onchange="this.form.submit()"
-                                    class="bg-transparent text-gray-300 text-sm rounded-lg px-3 py-2.5 border border-border-dark focus:border-primary focus:outline-none min-w-[160px] cursor-pointer">
+                                    class="bg-transparent text-gray-300 text-sm rounded-lg px-3 py-2.5 border border-border-dark focus:border-primary focus:outline-none flex-1 sm:flex-none sm:min-w-[160px] cursor-pointer">
                                     <option value="">Tất cả Thể loại</option>
                                     <?php foreach ($categories as $cat): ?>
                                         <option value="<?= e($cat['id']) ?>" <?= e(($categoryId == $cat['id']) ? 'selected' : '') ?>>
@@ -78,7 +79,7 @@
                                 </select>
 
                                 <select name="publisher_id" onchange="this.form.submit()"
-                                    class="bg-transparent text-gray-300 text-sm rounded-lg px-3 py-2.5 border border-border-dark focus:border-primary focus:outline-none min-w-[160px] cursor-pointer">
+                                    class="bg-transparent text-gray-300 text-sm rounded-lg px-3 py-2.5 border border-border-dark focus:border-primary focus:outline-none flex-1 sm:flex-none sm:min-w-[160px] cursor-pointer">
                                     <option value="">Tất cả NXB</option>
                                     <?php foreach ($publishers as $pub): ?>
                                         <option value="<?= e($pub['id']) ?>" <?= e(($publisherId == $pub['id']) ? 'selected' : '') ?>>
@@ -108,7 +109,7 @@
 
             <div class="bg-card-dark rounded-b-2xl border border-[#1f4234] overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left">
+                    <table class="w-full min-w-[760px] text-sm text-left">
                         <thead class="text-xs text-gray-500 uppercase font-bold border-b border-[#1f4234] bg-[#102a20]">
                             <tr>
                                 <th class="px-6 py-4">Thông tin sách</th>

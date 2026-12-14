@@ -74,7 +74,7 @@ require_once __DIR__ . '/../layout/header.php';
                     </a>
                 </div>
 
-                <div class="flex items-center gap-4 justify-end border-t lg:border-t-0 border-gray-700 pt-3 lg:pt-0">
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4 justify-between sm:justify-end border-t lg:border-t-0 border-gray-700 pt-3 lg:pt-0">
                     <div class="flex items-center gap-2 text-sm">
                         <span class="text-gray-400 whitespace-nowrap">Sắp xếp:</span>
                         <select name="sort" onchange="this.form.submit()" class="bg-transparent text-white font-bold text-sm border-none focus:ring-0 cursor-pointer">

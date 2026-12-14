@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chi tiết đơn hàng #<?= e($order['id']) ?></title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -155,7 +156,8 @@
                 </div>
             </div>
 
-            <table class="w-full text-sm text-left">
+            <div class="overflow-x-auto">
+            <table class="w-full min-w-[520px] text-sm text-left">
                 <thead class="text-xs text-gray-500 uppercase bg-input-dark/50">
                     <tr>
                         <th class="px-4 py-3">Sản phẩm</th>
@@ -199,6 +201,7 @@
                     <?php endforeach; ?>
                 </tbody>
             </table>
+            </div>
 
             <!-- Tổng kết tiền đơn hàng -->
             <div class="mt-6 pt-4 border-t border-border-dark flex justify-end">

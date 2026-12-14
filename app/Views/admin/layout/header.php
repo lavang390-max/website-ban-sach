@@ -18,13 +18,15 @@ if (empty($userAvatar)) {
 }
 ?>
 
-<header class="h-16 bg-[#051a12] border-b border-[#1f4234] flex items-center justify-between px-8 sticky top-0 z-40 w-full transition-all">
+<header class="h-16 bg-[#051a12] border-b border-[#1f4234] flex items-center justify-between px-4 md:px-8 sticky top-0 z-30 w-full transition-all shrink-0">
 
     <div class="flex items-center gap-4">
-
+        <button type="button" class="lg:hidden size-10 flex items-center justify-center rounded-xl text-gray-300 hover:text-white hover:bg-white/5 border border-[#1f4234]" onclick="toggleAdminSidebar()" aria-label="Mở menu quản trị">
+            <i class="fa-solid fa-bars"></i>
+        </button>
     </div>
 
-    <div class="flex items-center gap-5">
+    <div class="flex items-center gap-3 md:gap-5">
 
         <div class="hidden xl:flex items-center gap-3 px-4 py-1.5 bg-[#143326]/50 border border-[#1f4234] rounded-full mr-2 hover:border-[#13ec6d] transition-colors group select-none">
             <div class="size-8 rounded-full bg-[#0b2419] border border-[#1f4234] flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-[#051a12] transition-colors">
@@ -48,7 +50,7 @@ if (empty($userAvatar)) {
                 <?php endif; ?>
             </button>
 
-            <div id="dropdown-notification" class="hidden absolute right-0 mt-3 w-80 bg-[#0b2419] border border-[#1f4234] rounded-xl shadow-2xl overflow-hidden z-50 origin-top-right transition-all transform">
+            <div id="dropdown-notification" class="hidden absolute right-0 mt-3 w-[calc(100vw-2rem)] max-w-xs sm:w-80 sm:max-w-none bg-[#0b2419] border border-[#1f4234] rounded-xl shadow-2xl overflow-hidden z-50 origin-top-right transition-all transform">
                 <div class="px-4 py-3 border-b border-[#1f4234] flex justify-between items-center bg-[#0f281e]">
                     <h3 class="text-white font-bold text-sm">Thông báo (<span id="notify-count"><?= e($unreadCount) ?></span>)</h3>
                     <button onclick="markAllRead()" class="text-[10px] text-[#13ec6d] hover:underline font-medium cursor-pointer">
@@ -110,7 +112,7 @@ if (empty($userAvatar)) {
             </div>
         </div>
 
-        <div class="relative group cursor-pointer pl-6 border-l border-[#1f4234]">
+        <div class="relative group cursor-pointer pl-3 md:pl-6 border-l border-[#1f4234]" tabindex="0">
             <div class="flex items-center gap-3">
                 <div class="text-right hidden md:block">
                     <h4 class="text-sm font-bold text-white leading-tight"><?= htmlspecialchars($admin['name']) ?></h4>
@@ -121,7 +123,7 @@ if (empty($userAvatar)) {
                 </div>
             </div>
 
-            <div class="absolute right-0 top-full mt-2 w-48 bg-[#0b2419] border border-[#1f4234] rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform origin-top-right z-50">
+            <div class="absolute right-0 top-full mt-2 w-48 bg-[#0b2419] border border-[#1f4234] rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all transform origin-top-right z-50">
                 <div class="py-2">
                     <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:bg-[#143326] hover:text-white transition-colors">
                         <i class="fa-regular fa-user mr-2"></i> Hồ sơ

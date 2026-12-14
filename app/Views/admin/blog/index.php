@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quản lý Blog - Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -30,12 +31,12 @@
 <body class="bg-bg-dark text-white font-display flex h-screen overflow-hidden">
 
     <?php require_once __DIR__ . '/../layout/sidebar.php'; ?>
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
         <?php require_once __DIR__ . '/../layout/header.php'; ?>
 
-        <main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
 
-            <div class="flex justify-between items-start mb-8">
+            <div class="flex flex-wrap justify-between items-start gap-4 mb-6 md:mb-8">
                 <div>
                     <h1 class="text-2xl font-bold mb-1">Quản lý Blog</h1>
                     <p class="text-gray-400 text-sm">Quản lý các bài viết và phê duyệt nội dung.</p>
@@ -47,8 +48,8 @@
 
             <form action="index.php" method="GET" class="bg-card-dark rounded-t-2xl p-4 border border-[#1f4234] border-b-0 flex flex-wrap gap-4 items-center justify-between">
                 <input type="hidden" name="page" value="admin-blog-manage">
-                <div class="flex gap-4 flex-1">
-                    <div class="relative w-64">
+                <div class="flex flex-wrap gap-3 md:gap-4 flex-1 min-w-0">
+                    <div class="relative w-full sm:w-64">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
                         <input type="text" name="search" value="<?= htmlspecialchars($keyword) ?>" placeholder="Tìm kiếm theo tiêu đề..."
                             class="w-full bg-[#143326] border border-[#1f4234] rounded-lg pl-9 pr-3 py-2 text-sm text-white focus:ring-1 focus:ring-primary placeholder-gray-500">
@@ -67,7 +68,7 @@
 
             <div class="bg-card-dark rounded-b-2xl border border-[#1f4234] overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left">
+                    <table class="w-full min-w-[720px] text-sm text-left">
                         <thead class="text-xs text-gray-500 uppercase font-bold border-b border-[#1f4234] bg-[#102a20]">
                             <tr>
                                 <th class="px-6 py-4">Tiêu đề bài viết</th>

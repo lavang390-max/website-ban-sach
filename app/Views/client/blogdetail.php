@@ -8,7 +8,7 @@
             <span class="mx-2">/</span>
             <a href="index.php?page=blog" class="hover:text-primary transition-colors">Blog</a>
             <span class="mx-2">/</span>
-            <span class="text-white font-bold truncate max-w-[300px] inline-block align-bottom"><?= htmlspecialchars($post['title']) ?></span>
+            <span class="text-white font-bold truncate max-w-[55vw] sm:max-w-[300px] inline-block align-bottom"><?= htmlspecialchars($post['title']) ?></span>
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">

@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quản lý Nội dung - Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -32,12 +33,12 @@
 
     <?php require_once ROOT_PATH . '/app/Views/admin/layout/sidebar.php'; ?>
 
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
 
         <?php // require_once ROOT_PATH . '/app/Views/admin/layout/header.php'; 
         ?>
 
-        <main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
 
             <div class="mb-8">
                 <h1 class="text-2xl font-bold mb-1">Quản lý Nội dung</h1>
@@ -59,12 +60,12 @@
 
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-lg font-bold border-l-4 border-primary pl-3">Danh sách Banner</h2>
-                    <div class="flex gap-3">
+                    <div class="flex flex-wrap gap-3">
                         <form action="index.php" method="GET" class="relative">
                             <input type="hidden" name="page" value="admin-content">
                             <input type="text" name="keyword" value="<?= isset($_GET['keyword']) ? htmlspecialchars($_GET['keyword']) : '' ?>"
                                 placeholder="Tìm kiếm banner..."
-                                class="bg-input-dark border border-border-dark rounded-lg pl-4 pr-10 py-2 text-sm text-white focus:outline-none focus:border-primary w-64">
+                                class="bg-input-dark border border-border-dark rounded-lg pl-4 pr-10 py-2 text-sm text-white focus:outline-none focus:border-primary w-full sm:w-64">
                             <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white">
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
@@ -75,8 +76,8 @@
                     </div>
                 </div>
 
-                <div class="bg-card-dark border border-border-dark rounded-xl overflow-hidden">
-                    <table class="w-full text-left border-collapse">
+                <div class="bg-card-dark border border-border-dark rounded-xl overflow-x-auto">
+                    <table class="w-full min-w-[640px] text-left border-collapse">
                         <thead>
                             <tr class="bg-[#143326] text-gray-400 text-xs uppercase border-b border-border-dark">
                                 <th class="px-6 py-4">Hình ảnh</th>
@@ -148,7 +149,7 @@
 
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-lg font-bold border-l-4 border-primary pl-3">Danh sách Khuyến mãi</h2>
-                    <div class="flex gap-3">
+                    <div class="flex flex-wrap gap-3">
                         <form action="index.php" method="GET" class="relative">
 
                             <input type="hidden" name="page" value="admin-content">
@@ -158,7 +159,7 @@
                             <input type="text" name="keyword"
                                 value="<?= isset($_GET['keyword']) ? htmlspecialchars($_GET['keyword']) : '' ?>"
                                 placeholder="Tìm mã code, tên CT..."
-                                class="bg-input-dark border border-border-dark rounded-lg pl-4 pr-10 py-2 text-sm text-white focus:outline-none focus:border-primary w-64">
+                                class="bg-input-dark border border-border-dark rounded-lg pl-4 pr-10 py-2 text-sm text-white focus:outline-none focus:border-primary w-full sm:w-64">
 
                             <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white">
                                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -170,8 +171,8 @@
                     </div>
                 </div>
 
-                <div class="bg-card-dark border border-border-dark rounded-xl overflow-hidden">
-                    <table class="w-full text-left border-collapse">
+                <div class="bg-card-dark border border-border-dark rounded-xl overflow-x-auto">
+                    <table class="w-full min-w-[640px] text-left border-collapse">
                         <thead>
                             <tr class="bg-[#143326] text-gray-400 text-xs uppercase border-b border-border-dark">
                                 <th class="px-6 py-4">Tên chương trình</th>
