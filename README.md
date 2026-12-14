@@ -41,11 +41,11 @@ rồi mở `http://localhost:8000`.
 
 ### Tài khoản dùng thử
 
-Dữ liệu cá nhân trong database mẫu đã được thay bằng dữ liệu giả. Mọi tài khoản đều có mật khẩu `123456`.
+Dữ liệu cá nhân trong database mẫu đã được thay bằng dữ liệu giả. Mọi tài khoản đều có mật khẩu `123456`. (Chỉ áp dụng khi tự cài từ file `database/bookstore_db.sql`; trên web đã đưa lên hosting, mật khẩu admin đã được đổi.)
 
 | Vai trò | Email | Trang đăng nhập |
 |---|---|---|
-| Quản trị | `admin6@nhasach.test` | `index.php?page=admin-login` |
+| Quản trị | `admin2@nhasach.test` | `index.php?page=admin-login` |
 | Khách hàng | `khachhang1@nhasach.test` | `index.php?page=login` |
 
 ### Gửi email (không bắt buộc)
