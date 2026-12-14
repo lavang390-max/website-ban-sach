@@ -32,6 +32,8 @@ if (isset($_GET['login'])) {
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Xác minh quyền sở hữu web với Google Search Console -->
+    <meta name="google-site-verification" content="ImDCS8f4QepFBLCZILoN8v-Ao6c-5lZk88UKFuiMO5I" />
     <title>Nhà Sách Online</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
